@@ -378,7 +378,7 @@
 .hp-sep{flex:none;align-self:center;width:1px;height:22px;border-radius:1px;background:rgba(120,125,155,0.22);margin:0 2px;}
 .hp-key[data-night]{}
 .sq-logo{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + clamp(38px,5.4vh,64px));z-index:96;
-  border:0;background:none;padding:0;cursor:pointer;line-height:1;transition:opacity .35s ease;}
+  border:0;background:none;padding:0;cursor:pointer;line-height:1;text-decoration:none;display:block;transition:opacity .35s ease;}
 .sq-logo b{font-family:'Sacramento',cursive;font-weight:400;font-size:clamp(42px,3.8vw,60px);letter-spacing:.01em;color:#1f1f1f;}
 .sq-logo:hover{opacity:.72;}
 /* every page reserves room for the logo band */
@@ -599,7 +599,7 @@
     </button>
   </div>
 
-  <button type="button" class="sq-logo" onClick="{{ go.home }}" aria-label="Songqi — home"><b>Songqi</b></button>
+  <a class="sq-logo" href="Scroll Day To Night.dc.html" aria-label="Songqi — intro"><b>Songqi</b></a>
 
   <nav data-dock class="hp-dock sq-dock" style="opacity:{{ dockOpacity }};pointer-events:{{ dockEvents }};" aria-label="Sections">
       <button type="button" class="hp-key hp-key-home" onClick="{{ go.home }}" data-on="{{ show.home }}" aria-label="Home" title="Home">

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<![CDATA[<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,800;1,800&family=EB+Garamond:wght@400;600&family=Noto+Sans+SC:wght@300;500&family=Noto+Serif+SC:wght@300;500&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: auto; }
+  body { margin: 0; background: #05060f; }
+  a { color: #E8C9A0; text-decoration: none; }
+  a:hover { color: #ffffff; }
+  @keyframes scrollNudge { 0%,100% { transform: translateY(0); opacity:.5 } 50% { transform: translateY(7px); opacity:1 } }
+</style>
+</helmet>
+
+<div style="position:relative; width:100%; background:#05060f; color:#fff; font-family:'Archivo','Noto Sans SC',sans-serif;">
+
+  <div ref="{{ scene }}" style="position:relative; height:420vh;">
+    <div style="position:sticky; top:0; height:100vh; overflow:hidden; background:#05060f;">
+
+      <div ref="{{ plate }}" style="position:absolute; inset:0; overflow:hidden; will-change:transform;">
+        <div style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(1.15); width:max(100%, 177.7vh);">
+          <img src="uploads/2D2BCE2E-17FB-4E7E-833F-2CE8ABB020A9.jpg" alt="" style="display:block; width:100%; height:auto;">
+          <img ref="{{ nightImg }}" src="uploads/A40BF3C7-7E8F-41D3-A242-9FE17AD5D5A1.PNG" alt="" style="position:absolute; left:-6.28%; top:3.0%; width:115%; height:auto; opacity:0; will-change:opacity;">
+          <img ref="{{ glowImg }}" src="uploads/A40BF3C7-7E8F-41D3-A242-9FE17AD5D5A1.PNG" alt="" style="position:absolute; left:-6.28%; top:3.0%; width:115%; height:auto; opacity:0; mix-blend-mode:screen; filter:brightness(1.85) contrast(1.65) saturate(1.4); will-change:opacity;">
+        </div>
+      </div>
+
+      <div ref="{{ warmWash }}" style="position:absolute; inset:0; background:radial-gradient(120% 70% at 28% 62%, rgba(255,146,60,.42), rgba(255,90,80,.10) 45%, transparent 70%); mix-blend-mode:soft-light; pointer-events:none;"></div>
+      <div ref="{{ coolWash }}" style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,10,38,.72), rgba(4,6,22,.30) 55%, rgba(2,3,12,.66)); opacity:0; pointer-events:none;"></div>
+      <div style="position:absolute; inset:0; background:radial-gradient(110% 80% at 50% 45%, transparent 40%, rgba(0,0,0,.55)); pointer-events:none;"></div>
+
+      <div ref="{{ hero }}" style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; padding:0 24px; text-align:center; will-change:transform,opacity;">
+        <h1 style="margin:0; font-weight:800; font-size:clamp(44px, 8.6vw, 132px); line-height:clamp(56px, 8.4vw, 124px); letter-spacing:-.03em; text-wrap:balance; text-shadow:0 4px 60px rgba(0,0,0,.55);">Listen.<br>Look.<br>Linger.</h1>
+        <div style="max-width:520px; font-family:'Noto Sans SC',sans-serif; font-weight:300; font-size:15px; line-height:1.9; color:rgba(255,255,255,.78);">音乐、影像，与一整夜的慢工。<br>城市熄灯之后，作品才开始亮。</div>
+      </div>
+
+      <div ref="{{ hint }}" style="position:absolute; left:50%; bottom:34px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:10px;">
+        <div ref="{{ eyebrow }}" style="font-size:10px; letter-spacing:.34em; text-align:center; color:rgba(255,255,255,.7);">SCROLL TO FALL INTO NIGHT</div>
+        <div style="width:1px; height:34px; background:linear-gradient(180deg, rgba(255,255,255,.7), transparent); animation:scrollNudge 2.2s ease-in-out infinite;"></div>
+      </div>
+
+      <div style="position:absolute; left:28px; top:calc(env(safe-area-inset-top, 0px) + 62px); display:flex; align-items:center; gap:12px; font-size:11px; letter-spacing:.28em; font-weight:600;">
+        <span ref="{{ dayLabel }}">DAY</span>
+        <span style="width:96px; height:1px; background:rgba(255,255,255,.28); position:relative; display:block;">
+          <span ref="{{ knob }}" style="position:absolute; top:-2px; left:0; width:5px; height:5px; border-radius:50%; background:#fff; will-change:transform;"></span>
+        </span>
+        <span ref="{{ nightLabel }}">NIGHT</span>
+      </div>
+
+      <div ref="{{ bridgeFade }}" style="position:absolute; left:0; right:0; bottom:0; height:120vh; background:linear-gradient(180deg, rgba(10,12,30,0) 0%, rgba(10,12,30,.14) 26%, rgba(10,12,30,.38) 46%, rgba(10,12,30,.66) 64%, rgba(10,12,30,.88) 80%, #0A0C1E 96%); opacity:0; pointer-events:none;"></div>
+
+    </div>
+  </div>
+
+  <section style="position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:200px 28px 200px; background:linear-gradient(180deg, #0A0C1E 0%, #0A0C1E 60%, #070915 100%);">
+    <div style="max-width:660px; margin:0 auto; text-align:center; display:flex; flex-direction:column; align-items:center; gap:40px;">
+
+      <div style="display:flex; align-items:center; justify-content:center; gap:14px; font-family:'Archivo',sans-serif; font-size:10px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:rgba(255,255,255,.82);">
+        <span>Songqi Studio</span>
+        <span style="width:5px; height:5px; border-radius:50%; background:#E8A24A; display:block;"></span>
+        <span>Music &amp; Visual</span>
+        <span style="width:5px; height:5px; border-radius:50%; background:#E8A24A; display:block;"></span>
+        <span>Since 2019</span>
+      </div>
+
+      <p style="margin:0; font-family:'EB Garamond','Noto Serif SC',serif; font-weight:400; font-size:clamp(21px, 2.3vw, 30px); line-height:1.52; color:rgba(255,255,255,.88); text-wrap:pretty;"><span style="font-weight:600; color:#fff;">You may have</span> heard the city go quiet, but the work never does. Songqi turns late hours into records, covers, and moving images — a portfolio built the way a night is built, one light at a time.</p>
+
+      <p style="margin:0; max-width:520px; font-family:'Noto Serif SC',serif; font-weight:300; font-size:15px; line-height:2; color:rgba(255,255,255,.52);">城市入夜，创作才刚刚开始。<br>音乐、封面、影像 —— 一盏一盏亮起来。</p>
+
+      <a href="index.html" style="display:inline-flex; align-items:center; gap:8px; background:#E8A24A; color:#1A1206; font-family:'Archivo',sans-serif; font-size:12px; font-weight:600; letter-spacing:.04em; padding:13px 22px; border-radius:4px; box-shadow:0 0 34px rgba(232,162,74,.28);" style-hover="background:#F2B463; box-shadow:0 0 46px rgba(232,162,74,.45);">查看作品 →</a>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:800}}">
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.refs = {};
+    ['scene','plate','nightImg','glowImg','warmWash','coolWash','hero','eyebrow','hint','knob','dayLabel','nightLabel','bridgeFade']
+      .forEach(k => this.refs[k] = React.createRef());
+    this.ticking = false;
+  }
+
+  componentDidMount() {
+    this.onScroll = () => {
+      if (this.ticking) return;
+      this.ticking = true;
+      requestAnimationFrame(() => { this.ticking = false; this.update(); });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll, { passive: true });
+    this.update();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onScroll);
+  }
+
+  // smooth ramp between two progress marks
+  ramp(p, a, b) {
+    const t = Math.min(1, Math.max(0, (p - a) / (b - a)));
+    return t * t * (3 - 2 * t);
+  }
+
+  update() {
+    const r = this.refs;
+    const el = r.scene.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const total = rect.height - window.innerHeight;
+    const p = Math.min(1, Math.max(0, -rect.top / (total || 1)));
+
+    const night = this.ramp(p, 0.04, 0.70);
+    const lights = this.ramp(p, 0.30, 0.96);
+    const exit = this.ramp(p, 0.62, 0.92);
+
+    if (r.nightImg.current) r.nightImg.current.style.opacity = night;
+    if (r.glowImg.current) r.glowImg.current.style.opacity = (lights * 0.55).toFixed(3);
+    if (r.warmWash.current) r.warmWash.current.style.opacity = (1 - night * 0.92).toFixed(3);
+    if (r.coolWash.current) r.coolWash.current.style.opacity = (night * 0.85).toFixed(3);
+    if (r.plate.current) r.plate.current.style.transform = 'scale(' + (1.10 - p * 0.10).toFixed(4) + ') translate3d(0,' + (p * -3).toFixed(2) + 'vh,0)';
+    if (r.hero.current) {
+      r.hero.current.style.opacity = (1 - exit).toFixed(3);
+      r.hero.current.style.transform = 'translate3d(0,' + (exit * -8).toFixed(2) + 'vh,0) scale(' + (1 - exit * 0.06).toFixed(4) + ')';
+    }
+    if (r.eyebrow.current) r.eyebrow.current.style.opacity = (1 - this.ramp(p, 0.02, 0.14)).toFixed(3);
+    if (r.hint.current) r.hint.current.style.opacity = (1 - this.ramp(p, 0.01, 0.10)).toFixed(3);
+    if (r.bridgeFade.current) r.bridgeFade.current.style.opacity = this.ramp(p, 0.40, 1).toFixed(3);
+    if (r.knob.current) r.knob.current.style.transform = 'translate3d(' + (night * 91).toFixed(2) + 'px,0,0)';
+    if (r.dayLabel.current) r.dayLabel.current.style.color = 'rgba(255,255,255,' + (0.95 - night * 0.65).toFixed(2) + ')';
+    if (r.nightLabel.current) r.nightLabel.current.style.color = 'rgba(255,255,255,' + (0.30 + night * 0.65).toFixed(2) + ')';
+  }
+
+  renderVals() { return this.refs; }
+}
+</script>
+</body>
+</html>

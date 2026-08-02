@@ -48,7 +48,9 @@ class Component extends DCLogic {
       ['experience', 'Experience', 'vertical list'],
       ['contact', 'Contact', 'guestbook'],
     ];
-    return { frames: list.map(([p, label, note]) => ({ src: 'index.html?p=' + p, label, note })) };
+    const frames = list.map(([p, label, note]) => ({ src: 'index.html?p=' + p, label, note }));
+    frames.unshift({ src: 'Scroll Day To Night.dc.html', label: 'Intro', note: 'scroll day → night' });
+    return { frames };
   }
 }
 
