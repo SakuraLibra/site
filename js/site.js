@@ -283,5 +283,40 @@
     $$('.reveal').forEach((el) => io.observe(el));
   }
 
+  /* ---------------- liquid aura: the colour blobs flow with the scroll ---------------- */
+  (() => {
+    const blobs = Array.from(document.querySelectorAll('.aura i'));
+    if (!blobs.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // each blob follows its own slow, looping path through the page as you scroll
+    const paths = [
+      { ax: 22, ay: 18, fx: 1.0, fy: 1.3, p: 0.0 },
+      { ax: 26, ay: 16, fx: 0.8, fy: 1.1, p: 1.9 },
+      { ax: 20, ay: 22, fx: 1.2, fy: 0.9, p: 3.6 },
+      { ax: 18, ay: 20, fx: 1.4, fy: 1.2, p: 5.1 },
+    ];
+    let cur = scrollY, vel = 0, raf = 0;
+    const frame = () => {
+      const target = scrollY;
+      const prev = cur;
+      cur += (target - cur) * 0.06;              // lag behind the page, like water catching up
+      vel += ((cur - prev) - vel) * 0.12;        // smoothed speed
+      const t = cur / innerHeight;               // one unit per screen scrolled
+      const stretch = Math.min(Math.abs(vel) / 40, 0.35);
+      blobs.forEach((b, i) => {
+        const q = paths[i % paths.length];
+        const x = Math.sin(t * q.fx + q.p) * q.ax;
+        const y = Math.cos(t * q.fy + q.p) * q.ay - Math.max(-30, Math.min(30, vel)) * 0.2;
+        b.style.translate = `${x.toFixed(2)}vw ${y.toFixed(2)}vh`;
+        b.style.scale = `${(1 - stretch * 0.4).toFixed(3)} ${(1 + stretch).toFixed(3)}`;
+        b.style.rotate = `${(Math.sin(t * 0.7 + q.p) * 25).toFixed(1)}deg`;
+      });
+      raf = (Math.abs(target - cur) > 0.5 || Math.abs(vel) > 0.05) ? requestAnimationFrame(frame) : 0;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', kick);
+    frame();
+  })();
+
   $('[data-year]').textContent = new Date().getFullYear();
 })();
