@@ -1,0 +1,204 @@
+/* Songqi — site behaviour (2026 redesign). Plain JS, no dependencies. */
+(() => {
+  'use strict';
+
+  /* ---------------- content ---------------- */
+  // Add a new track: drop a square-ish cover (.webp) and an .mp3 into media/works/ and add a row here.
+  // `peaks` draws the waveform (96 values, 0–1); leave it out and a flat line is drawn.
+  const TRACKS = [
+    { slug: 'spring', title: 'Spring', year: '2025', role: 'Composer · Producer', mood: 'Fresh blossoms, light steps, and a season waking up.',
+      peaks: [0.4,0.43,0.59,0.65,0.8,0.6,0.5,0.59,0.64,0.67,0.36,0.27,0.34,0.23,0.2,0.18,0.49,0.55,0.74,0.77,0.91,0.72,0.44,0.4,0.6,0.63,0.49,0.47,0.26,0.27,0.36,0.25,0.86,0.7,0.82,0.78,0.95,0.85,0.77,0.62,0.93,0.82,0.73,0.75,0.52,0.34,0.26,0.24,0.28,0.58,0.46,0.91,0.59,0.61,0.5,0.76,0.49,0.69,0.64,0.37,0.3,0.3,0.2,0.22,0.26,0.56,0.48,0.62,0.85,0.63,0.6,0.69,0.75,1.0,0.68,0.32,0.3,0.31,0.32,0.43,0.51,0.96,0.65,0.61,0.81,0.67,0.82,0.56,0.57,0.93,0.72,0.47,0.34,0.18,0.12,0.07] },
+    { slug: 'crash', title: 'Crash', year: '2025', role: 'Composer · Producer', mood: 'Campus afternoons, warm memories, and a familiar silhouette.',
+      peaks: [0.21,0.09,0.07,0.05,0.03,0.02,0.04,0.03,0.06,0.05,0.04,0.76,0.41,0.14,0.09,0.17,0.16,0.05,0.22,0.15,0.06,0.3,0.3,0.27,0.85,0.73,0.46,1.0,0.64,0.89,0.21,0.78,0.82,0.21,0.47,0.93,0.21,0.95,0.97,0.38,0.81,0.9,0.17,0.13,0.13,0.11,0.08,0.07,0.07,0.83,0.62,0.42,0.48,0.49,0.34,0.3,0.37,0.36,0.32,0.34,0.34,0.38,0.97,0.81,0.51,0.51,0.55,0.34,0.37,0.41,0.18,0.35,0.51,0.29,1.0,0.87,0.52,0.57,0.76,0.51,0.51,0.46,0.4,0.27,0.36,0.34,0.8,0.82,0.66,0.54,0.55,0.63,0.28,0.36,0.25,0.04] },
+    { slug: 'dream', title: 'Dream', year: '2025', role: 'Composer · Producer', mood: 'Half-lit thoughts drifting somewhere between night and morning.',
+      peaks: [0.26,0.17,0.16,0.15,0.17,0.14,0.35,0.23,0.19,0.23,0.2,0.19,0.34,0.2,0.16,0.19,0.24,0.2,0.23,0.28,0.2,0.2,0.23,0.24,0.22,0.38,0.23,0.2,0.3,0.26,0.22,0.18,0.33,0.13,0.13,0.18,0.17,0.15,0.36,0.21,0.19,0.24,0.18,0.16,0.28,0.25,0.2,0.22,0.24,0.29,0.26,0.51,0.47,0.51,0.57,0.68,0.83,0.69,0.59,0.54,0.39,0.48,0.4,0.4,0.59,0.45,0.69,0.65,0.71,0.48,0.76,0.42,0.37,0.42,0.42,0.46,0.72,0.63,0.51,0.62,0.59,0.81,0.57,1.0,0.59,0.45,0.37,0.36,0.31,0.63,0.44,0.43,0.67,0.47,0.41,0.12] },
+    { slug: 'sky', title: 'Sky', year: '2025', role: 'Composer · Producer', mood: 'Wide open air, slow clouds, and room to breathe.',
+      peaks: [0.06,0.08,0.1,0.12,0.16,0.22,0.28,0.37,0.49,0.58,0.67,0.76,0.76,0.73,0.71,0.72,0.23,0.27,0.33,0.36,0.36,0.4,0.41,0.37,0.27,0.19,0.23,0.26,0.29,0.31,0.32,0.31,0.23,0.13,0.16,0.2,0.22,0.24,0.25,0.25,0.21,0.06,0.09,0.12,0.14,0.17,0.19,0.19,0.18,0.12,0.15,0.18,0.21,0.24,0.25,0.24,0.41,0.41,0.54,0.61,0.71,0.73,0.77,0.78,1.0,0.74,0.46,0.46,0.63,0.45,0.51,0.04,0.04,0.04,0.02,0.07,0.1,0.14,0.11,0.1,0.08,0.08,0.05,0.22,0.28,0.33,0.34,0.36,0.28,0.28,0.23,0.16,0.25,0.29,0.23,0.1] },
+    { slug: 'golden-sunset', title: 'Golden Sunset', year: '2025', role: 'Composer · Producer', mood: 'A young dream held tight, chasing light with both hands.',
+      peaks: [0.35,0.26,0.18,0.15,0.17,0.12,0.12,0.25,0.18,0.15,0.33,0.34,0.33,0.15,0.4,0.35,0.23,0.19,0.17,0.13,0.29,0.34,0.34,0.39,0.39,0.35,0.29,0.26,0.39,0.3,0.22,0.32,0.35,0.24,0.35,0.34,0.27,0.25,0.25,0.31,0.33,0.32,0.29,0.24,0.29,0.29,0.22,0.87,0.32,0.3,0.26,0.36,0.32,0.39,0.74,0.27,0.34,0.42,0.36,0.96,0.36,0.28,0.42,0.26,0.21,0.45,0.78,0.22,0.35,0.42,0.62,0.79,0.26,0.32,0.29,0.33,0.47,0.48,1.0,0.34,0.33,0.43,0.84,0.38,0.21,0.37,0.28,0.19,0.18,0.14,0.17,0.12,0.1,0.08,0.26,0.16] },
+  ];
+
+  const PET_GREETING = 'Hi! I’m Songqi’s studio buddy. Ask me anything.';
+  const PET_QA = [
+    ['Who is Songqi?', 'A composer and producer from Shanghai, studying at Edinburgh and on exchange in Toronto. Originals, mixing, and a lot of late-night arranging.'],
+    ['What can she do for me?', 'Writing, recording, mixing and mastering, plus arrangement and release-ready files.'],
+    ['Where can I hear the music?', 'Scroll to Selected works and press play on any row.'],
+    ['What gear does she use?', 'Logic, Reaper and Pro Tools, ORTF/XY stereo pairs, and a very patient pair of headphones.'],
+    ['How do I get in touch?', 'Leave a note in the Contact section, and she’ll write back.'],
+  ];
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const clock = (t) => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- theme ---------------- */
+  const root = document.documentElement;
+  $('[data-theme-toggle]').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('sq-theme', root.dataset.theme); } catch (e) {}
+  });
+
+  /* ---------------- header + nav state ---------------- */
+  const top = $('[data-top]');
+  const onScroll = () => { top.dataset.scrolled = scrollY > 8 ? 'true' : 'false'; };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const navLinks = $$('.nav a');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      navLinks.forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id ? 'true' : 'false'));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  $$('main section[id]').forEach((s) => spy.observe(s));
+
+  /* ---------------- audio ---------------- */
+  const audio = new Audio();
+  audio.preload = 'none';
+  let current = null; // { kind: 'track'|'reel', i }
+
+  const player = $('[data-player]');
+  const plFill = $('[data-pl-fill]');
+  const plBar = $('[data-pl-bar]');
+  const reelBtn = $('[data-reel]');
+
+  const list = $('[data-tracks]');
+  TRACKS.forEach((t, i) => {
+    const peaks = t.peaks || [];
+    const li = document.createElement('li');
+    li.className = 'track reveal';
+    li.innerHTML =
+      '<span class="tr-num">' + String(i + 1).padStart(2, '0') + '</span>' +
+      '<img class="tr-cover" src="media/works/' + t.slug + '.webp" alt="" loading="lazy" width="64" height="64">' +
+      '<div><h3 class="tr-title">' + t.title + '</h3><span class="tr-mood">' + t.mood + '</span></div>' +
+      '<div class="tr-wave" aria-hidden="true">' + (peaks.length ? peaks : Array(96).fill(0.15)).map((p) => '<i style="height:' + Math.max(8, p * 100) + '%"></i>').join('') + '</div>' +
+      '<span class="tr-dur">' + t.year + '</span>' +
+      '<button class="tr-play" type="button" aria-label="Play ' + t.title + '">' +
+      '<svg viewBox="0 0 24 24" class="ic-play" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>' +
+      '<svg viewBox="0 0 24 24" class="ic-pause" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>';
+    li.addEventListener('click', (e) => {
+      const wave = e.target.closest('.tr-wave');
+      if (wave && current && current.kind === 'track' && current.i === i && audio.duration) {
+        const r = wave.getBoundingClientRect();
+        audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
+        if (audio.paused) audio.play();
+        return;
+      }
+      play({ kind: 'track', i });
+    });
+    list.appendChild(li);
+  });
+  const rows = $$('.track', list);
+
+  function play(next) {
+    const same = current && current.kind === next.kind && current.i === next.i;
+    if (same) { audio.paused ? audio.play() : audio.pause(); return; }
+    current = next;
+    if (next.kind === 'reel') {
+      audio.src = 'media/reel.mp3';
+      $('[data-pl-cover]').src = 'media/img/hero.webp';
+      $('[data-pl-title]').textContent = 'Showreel';
+      $('[data-pl-sub]').textContent = 'Songqi · background theme';
+    } else {
+      const t = TRACKS[next.i];
+      audio.src = 'media/works/' + t.slug + '.mp3';
+      $('[data-pl-cover]').src = 'media/works/' + t.slug + '.webp';
+      $('[data-pl-title]').textContent = t.title;
+      $('[data-pl-sub]').textContent = t.role + ' · ' + t.year;
+    }
+    player.hidden = false;
+    audio.play().catch(() => {});
+    sync();
+  }
+
+  function sync() {
+    const playing = !audio.paused;
+    rows.forEach((r, n) => {
+      const on = current && current.kind === 'track' && current.i === n;
+      r.dataset.active = on ? 'true' : 'false';
+      r.dataset.playing = on && playing ? 'true' : 'false';
+      if (!on) $$('.tr-wave i.on', r).forEach((b) => b.classList.remove('on'));
+    });
+    reelBtn.dataset.playing = current && current.kind === 'reel' && playing ? 'true' : 'false';
+    $('[data-reel-label]').textContent = reelBtn.dataset.playing === 'true' ? 'Pause the reel' : 'Play the reel';
+    player.dataset.playing = playing ? 'true' : 'false';
+    $('[data-pl-toggle]').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  }
+
+  function progress() {
+    const d = audio.duration || 0, p = d ? audio.currentTime / d : 0;
+    plFill.style.width = (p * 100) + '%';
+    plBar.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+    $('[data-pl-time]').textContent = clock(audio.currentTime) + ' / ' + clock(d);
+    if (current && current.kind === 'track') {
+      const bars = $$('.tr-wave i', rows[current.i]);
+      const k = Math.floor(p * bars.length);
+      bars.forEach((b, n) => b.classList.toggle('on', n < k));
+    }
+  }
+
+  ['play', 'pause'].forEach((ev) => audio.addEventListener(ev, sync));
+  audio.addEventListener('timeupdate', progress);
+  audio.addEventListener('loadedmetadata', progress);
+  audio.addEventListener('ended', () => {
+    if (current && current.kind === 'track' && current.i < TRACKS.length - 1) play({ kind: 'track', i: current.i + 1 });
+    else sync();
+  });
+
+  reelBtn.addEventListener('click', () => play({ kind: 'reel', i: 0 }));
+  $('[data-pl-toggle]').addEventListener('click', () => { audio.paused ? audio.play() : audio.pause(); });
+  $('[data-pl-close]').addEventListener('click', () => { audio.pause(); player.hidden = true; current = null; sync(); });
+  const seek = (x) => { const r = plBar.getBoundingClientRect(); if (audio.duration) audio.currentTime = Math.min(1, Math.max(0, (x - r.left) / r.width)) * audio.duration; };
+  plBar.addEventListener('click', (e) => seek(e.clientX));
+  plBar.addEventListener('keydown', (e) => {
+    if (!audio.duration) return;
+    if (e.key === 'ArrowRight') audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
+    if (e.key === 'ArrowLeft') audio.currentTime = Math.max(0, audio.currentTime - 5);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && current && !e.target.closest('input, textarea, button, a, [role="slider"]')) {
+      e.preventDefault(); audio.paused ? audio.play() : audio.pause();
+    }
+  });
+
+  /* ---------------- contact note (mailto) ---------------- */
+  const note = $('[data-note]');
+  note.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(note);
+    const body = f.get('msg') + '\n\n— ' + f.get('name') + ' (' + f.get('email') + ')';
+    location.href = 'mailto:hello@songqi.studio?subject=' + encodeURIComponent('A note from ' + f.get('name')) + '&body=' + encodeURIComponent(body);
+    $('[data-note-thanks]').hidden = false;
+  });
+
+  /* ---------------- studio buddy ---------------- */
+  const pet = $('[data-pet]');
+  const say = $('[data-pet-say]');
+  const qs = $('[data-pet-qs]');
+  PET_QA.forEach(([q, a]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = q;
+    b.addEventListener('click', () => { say.textContent = a; });
+    qs.appendChild(b);
+  });
+  const setOpen = (v) => { pet.dataset.open = v ? 'true' : 'false'; if (!v) say.textContent = PET_GREETING; };
+  setOpen(false);
+  $('[data-pet-btn]').addEventListener('click', () => setOpen(pet.dataset.open !== 'true'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('pointerdown', (e) => { if (!pet.contains(e.target)) setOpen(false); });
+
+  /* ---------------- reveal on scroll ---------------- */
+  $$('.sec-head, .learn-item, .proj, .about-copy, .sk, .timeline li, .contact-grid > *, .hero-facts li').forEach((el) => el.classList.add('reveal'));
+  if (reduced || !('IntersectionObserver' in window)) {
+    $$('.reveal').forEach((el) => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    $$('.reveal').forEach((el) => io.observe(el));
+  }
+
+  $('[data-year]').textContent = new Date().getFullYear();
+})();
