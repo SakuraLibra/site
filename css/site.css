@@ -276,3 +276,13 @@ main > section { max-width: var(--max); margin: 0 auto; padding-left: var(--gutt
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- toronto: badge + pending media ---------- */
+.to-badge { grid-column: 2; display: inline-flex; align-items: center; gap: 10px; font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.to-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 9px transparent; } }
+.proj { display: flex; flex-direction: column; }
+.proj-media.is-pending { display: grid; place-items: center; border-bottom: 1px dashed var(--line); }
+.proj-media.is-pending span { font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); display: inline-flex; align-items: center; gap: 8px; }
+.tbd { color: var(--ink-3); font-style: italic; }
+@media (max-width: 720px) { .to-badge { grid-column: 1; } }

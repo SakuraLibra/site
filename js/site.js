@@ -21,6 +21,7 @@
   const PET_GREETING = 'Hi! I’m Songqi’s studio buddy. Ask me anything.';
   const PET_QA = [
     ['Who is Songqi?', 'A composer and producer from Shanghai, studying at Edinburgh and on exchange in Toronto. Originals, mixing, and a lot of late-night arranging.'],
+    ['What is she doing in Toronto?', 'A full-year exchange at U of T’s Faculty of Music (2026–27): game audio in Unity, Max/MSP instruments, film scoring, and a new original song.'],
     ['What can she do for me?', 'Writing, recording, mixing and mastering, plus arrangement and release-ready files.'],
     ['Where can I hear the music?', 'Scroll to Selected works and press play on any row.'],
     ['What gear does she use?', 'Logic, Reaper and Pro Tools, ORTF/XY stereo pairs, and a very patient pair of headphones.'],
