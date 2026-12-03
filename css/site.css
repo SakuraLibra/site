@@ -20,8 +20,8 @@
   --pane: rgba(255, 255, 255, .42);
   --pane-edge: rgba(255, 255, 255, .75);
   --pane-shadow: 0 24px 50px -30px rgba(90, 80, 140, .4), inset 0 1px 1px rgba(255, 255, 255, .9);
-  --aura-a: #d9c2f2; --aura-b: #ffc8de; --aura-c: #bfd8ff; --aura-d: #ffe4b0;
-  --veil: rgba(255, 255, 255, .34); --veil-edge: rgba(255, 255, 255, .8); --ripple-hi: 255, 255, 255; --ripple-lo: 120, 100, 170;
+  --aura-a: #d9c2f2; --aura-b: #ffc8de; --aura-c: #bfd8ff; --aura-d: #ffe4b0; 
+  --ripple-hi: 255, 255, 255; --ripple-lo: 120, 100, 170;
   --glass-key: rgba(255, 255, 255, .42);
   --glass-edge: rgba(255, 255, 255, .9);
   --display: 'Cormorant Garamond', 'Songti SC', Georgia, serif;
@@ -40,7 +40,7 @@
   --glass: rgba(40, 40, 50, .55); --glass-key: rgba(60, 60, 74, .5); --glass-edge: rgba(255, 255, 255, .1);
   --pane: rgba(36, 34, 46, .5); --pane-edge: rgba(255, 255, 255, .1); --pane-shadow: 0 24px 50px -30px rgba(0, 0, 0, .7), inset 0 1px 1px rgba(255, 255, 255, .08);
     --aura-a: #4a3366; --aura-b: #5a2c45; --aura-c: #243e66; --aura-d: #4a3e22;
-    --veil: rgba(22, 22, 30, .4); --veil-edge: rgba(255, 255, 255, .08); --ripple-hi: 200, 190, 255; --ripple-lo: 0, 0, 0;
+    --ripple-hi: 200, 190, 255; --ripple-lo: 0, 0, 0;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -52,7 +52,7 @@
     --glass: rgba(40, 40, 50, .55); --glass-key: rgba(60, 60, 74, .5); --glass-edge: rgba(255, 255, 255, .1);
     --pane: rgba(36, 34, 46, .5); --pane-edge: rgba(255, 255, 255, .1); --pane-shadow: 0 24px 50px -30px rgba(0, 0, 0, .7), inset 0 1px 1px rgba(255, 255, 255, .08);
     --aura-a: #4a3366; --aura-b: #5a2c45; --aura-c: #243e66; --aura-d: #4a3e22;
-    --veil: rgba(22, 22, 30, .4); --veil-edge: rgba(255, 255, 255, .08); --ripple-hi: 200, 190, 255; --ripple-lo: 0, 0, 0;
+    --ripple-hi: 200, 190, 255; --ripple-lo: 0, 0, 0;
     color-scheme: dark;
   }
 }
@@ -75,10 +75,6 @@ body {
 @keyframes drift { to { transform: translate(6vw, 5vh) scale(1.12); } }
 /* ripples on the colour field, drawn at low resolution and smoothed when scaled up */
 .lake { position: absolute; inset: 0; width: 100%; height: 100%; filter: blur(3px); opacity: .9; }
-/* a sheet of clear glass over the colour field: the content sits on it, the colour shows around and through it */
-.veil { position: fixed; inset: clamp(8px, 1.4vw, 20px); z-index: -1; pointer-events: none; border-radius: clamp(20px, 2.4vw, 34px);
-  background: var(--veil); border: 1px solid var(--veil-edge);
-  box-shadow: 0 30px 80px -40px rgba(110, 100, 150, .35), inset 0 1px 0 rgba(255, 255, 255, .7); }
 .glass { background: var(--pane); border: 1px solid var(--pane-edge); box-shadow: var(--pane-shadow);
   backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5); }
 
