@@ -162,7 +162,10 @@ p { margin: 0; }
 /* ---------- layout ---------- */
 main > section { max-width: var(--max); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
 .sec { padding-top: clamp(80px, 11vw, 140px); }
-.sec-tint { max-width: none !important; background: var(--pane); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); border-top: 1px solid var(--pane-edge); border-bottom: 1px solid var(--pane-edge); margin-top: clamp(80px, 11vw, 140px); padding-top: clamp(64px, 8vw, 110px); padding-bottom: clamp(70px, 9vw, 120px); }
+.sec-tint { position: relative; isolation: isolate; max-width: none !important; margin-top: clamp(80px, 11vw, 140px); padding-top: clamp(64px, 8vw, 110px); padding-bottom: clamp(70px, 9vw, 120px); }
+/* soft tinted band that fades in and out, so it has no hard top or bottom edge */
+.sec-tint::before { content: ''; position: absolute; inset: -60px 0; z-index: -1; pointer-events: none; background: var(--pane);
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
 .sec-tint > * { max-width: calc(var(--max) - 2 * var(--gutter)); margin-left: auto; margin-right: auto; }
 .sec-head { display: grid; grid-template-columns: auto 1fr; column-gap: 20px; row-gap: 12px; align-items: baseline; margin-bottom: clamp(36px, 5vw, 56px); }
 .sec-num { color: var(--accent); }
