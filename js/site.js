@@ -58,7 +58,7 @@
   heroSpy.observe($('.hero'));
 
   if (matchMedia('(hover: hover)').matches && !reduced) {
-    const SIGMA = 62, GROW = 30, base = 46;
+    const SIGMA = 56, GROW = 16, base = keys[0].getBoundingClientRect().width || 40;
     const set = (k, f) => { k.style.width = (base + GROW * f) + 'px'; k.style.setProperty('--k', String(1 + 0.5 * f)); };
     let lifted = false;
     const reset = () => { if (!lifted) return; lifted = false; keys.forEach((k) => set(k, 0)); };
@@ -192,8 +192,6 @@
   const gbBook = $('[data-gb-open]');
   const gbOpen = (v) => {
     gbSheet.dataset.open = gbScrim.dataset.open = v ? 'true' : 'false';
-    dock.style.opacity = v ? '0' : '';
-    dock.style.pointerEvents = v ? 'none' : '';
     if (v) { $('[data-gb-thanks]').dataset.on = 'false'; setTimeout(() => gbSheet.querySelector('textarea').focus(), 350); }
   };
   $('[data-gb-date]').textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
