@@ -64,11 +64,11 @@ body {
 
 /* ---------- frosted glass: colour washes behind translucent panes ---------- */
 .aura { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.aura i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(80px); opacity: .75; will-change: transform, translate, scale; animation: drift 26s ease-in-out infinite alternate; }
+.aura i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(80px); opacity: .5; will-change: transform, translate, scale; animation: drift 26s ease-in-out infinite alternate; }
 .aura i:nth-child(1) { background: var(--aura-a); left: -12vmax; top: -10vmax; }
 .aura i:nth-child(2) { background: var(--aura-b); right: -14vmax; top: 18vh; animation-duration: 32s; }
 .aura i:nth-child(3) { background: var(--aura-c); left: 10vw; bottom: -18vmax; animation-duration: 29s; }
-.aura i:nth-child(4) { background: var(--aura-d); right: 12vw; bottom: 10vh; width: 30vmax; height: 30vmax; opacity: .55; animation-duration: 35s; }
+.aura i:nth-child(4) { background: var(--aura-d); right: 12vw; bottom: 10vh; width: 30vmax; height: 30vmax; opacity: .38; animation-duration: 35s; }
 @keyframes drift { to { transform: translate(6vw, 5vh) scale(1.12); } }
 .glass { background: var(--pane); border: 1px solid var(--pane-edge); box-shadow: var(--pane-shadow);
   backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5); }
