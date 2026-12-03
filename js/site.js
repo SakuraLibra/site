@@ -35,11 +35,24 @@
 
   /* ---------------- theme ---------------- */
   const root = document.documentElement;
-  $('[data-theme-toggle]').addEventListener('click', () => {
+  const toggleTheme = () => {
     const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     root.dataset.theme = dark ? 'light' : 'dark';
     try { localStorage.setItem('sq-theme', root.dataset.theme); } catch (e) {}
-  });
+  };
+  document.querySelectorAll('[data-theme-toggle]').forEach((t) => t.addEventListener('click', toggleTheme));
+
+  /* ---------------- mobile menu ---------------- */
+  const menuBtn = $('[data-menu-btn]'), topEl = $('[data-top]');
+  const setMenu = (open) => {
+    topEl.dataset.menu = open ? 'open' : '';
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  menuBtn.addEventListener('click', () => setMenu(topEl.dataset.menu !== 'open'));
+  $('[data-dock]').addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', (e) => { if (topEl.dataset.menu === 'open' && !topEl.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
   /* ---------------- header + nav state ---------------- */
   const top = $('[data-top]');
