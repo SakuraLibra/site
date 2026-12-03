@@ -213,6 +213,13 @@
     setTimeout(() => { gbBook.dataset.flip = 'false'; }, 1000);
   });
 
+  /* ---------------- skills: tap to flip (hover flips on desktop via CSS) ---------------- */
+  $$('.flip').forEach((f) => f.querySelector('.flip-in').addEventListener('click', () => {
+    const on = f.dataset.flipped !== 'true';
+    f.dataset.flipped = on ? 'true' : 'false';
+    f.querySelector('.flip-in').setAttribute('aria-label', f.querySelector('.flip-front b').textContent + (on ? ': show front' : ': show details'));
+  }));
+
   /* ---------------- experience list (original behaviour) ---------------- */
   const exItems = $$('[data-ex] .ex-item');
   const exSelect = (i) => exItems.forEach((it, n) => it.dataset.sel = n === i ? 'true' : 'false');
@@ -253,7 +260,7 @@
   document.addEventListener('pointerdown', (e) => { if (!pet.contains(e.target)) setOpen(false); });
 
   /* ---------------- reveal on scroll ---------------- */
-  $$('.sec-head, .ex-head, .learn-item, .proj, .paper, .sk, .gb > :not(.gb-thanks), .hero-facts li').forEach((el) => el.classList.add('reveal'));
+  $$('.sec-head, .ex-head, .learn-item, .proj, .paper, .flip, .gb > :not(.gb-thanks), .hero-facts li').forEach((el) => el.classList.add('reveal'));
   if (reduced || !('IntersectionObserver' in window)) {
     $$('.reveal').forEach((el) => el.classList.add('in'));
   } else {
