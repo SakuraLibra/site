@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460" role="img" aria-label="Hand-drawn smiling music note with headphones">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 420 370" role="img" aria-label="Hand-drawn smiling face with headphones and music notes">
   <defs>
     <!-- roughens every edge so it reads as brush-drawn -->
     <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
@@ -12,21 +12,21 @@
     <!-- ear cups -->
     <rect x="70" y="214" width="46" height="82" rx="22" fill="#1c1c22" transform="rotate(-12 93 255)"/>
     <rect x="318" y="196" width="46" height="82" rx="22" fill="#1c1c22" transform="rotate(10 341 237)"/>
-    <!-- the note head: one flat colour shape -->
-    <path d="M118 300 C 116 226, 210 176, 292 190 C 352 200, 356 262, 318 300 C 270 348, 150 362, 118 300 Z" fill="#b98ad6"/>
-    <!-- a small white gap, like the vein on the reference leaf -->
-    <path d="M150 292 C 196 248, 250 226, 300 220" fill="none" stroke="#ffffff" stroke-width="7"/>
-    <!-- stem + flag rising from the note head -->
-    <path d="M318 214 L 318 40 C 350 62, 392 88, 372 150" fill="none" stroke="#1c1c22" stroke-width="15"/>
-    <!-- face -->
-    <ellipse cx="292" cy="388" rx="17" ry="22" fill="#1c1c22"/>
-    <ellipse cx="216" cy="398" rx="12" ry="8" fill="#1c1c22"/>
-    <path d="M168 418 C 196 446, 238 448, 262 424" fill="none" stroke="#1c1c22" stroke-width="12"/>
+    <!-- face, tucked between the ear cups -->
+    <ellipse cx="172" cy="262" rx="15" ry="20" fill="#1c1c22"/>
+    <ellipse cx="262" cy="262" rx="15" ry="20" fill="#1c1c22"/>
+    <ellipse cx="217" cy="282" rx="10" ry="7" fill="#1c1c22"/>
+    <path d="M178 312 C 200 336, 236 338, 258 314" fill="none" stroke="#1c1c22" stroke-width="11"/>
+    <!-- rosy cheeks -->
+    <ellipse cx="146" cy="300" rx="16" ry="9" fill="#e98fb6" opacity=".75"/>
+    <ellipse cx="290" cy="300" rx="16" ry="9" fill="#e98fb6" opacity=".75"/>
     <!-- little floating notes -->
     <path d="M42 130 L 42 76 L 70 68 L 70 118" fill="none" stroke="#1c1c22" stroke-width="7"/>
     <ellipse cx="34" cy="132" rx="11" ry="8" fill="#1c1c22" transform="rotate(-20 34 132)"/>
     <ellipse cx="62" cy="120" rx="11" ry="8" fill="#1c1c22" transform="rotate(-20 62 120)"/>
-    <path d="M386 330 L 386 286" fill="none" stroke="#1c1c22" stroke-width="7"/>
-    <ellipse cx="378" cy="332" rx="11" ry="8" fill="#e98fb6" transform="rotate(-20 378 332)"/>
+    <path d="M376 128 L 376 62 C 392 74, 404 86, 398 108" fill="none" stroke="#1c1c22" stroke-width="7"/>
+    <ellipse cx="366" cy="130" rx="12" ry="9" fill="#1c1c22" transform="rotate(-20 366 130)"/>
+    <path d="M384 356 L 384 312" fill="none" stroke="#1c1c22" stroke-width="7"/>
+    <ellipse cx="376" cy="358" rx="11" ry="8" fill="#e98fb6" transform="rotate(-20 376 358)"/>
   </g>
 </svg>
