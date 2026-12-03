@@ -104,7 +104,8 @@ p { margin: 0; }
   opacity: 0; transition: opacity .4s ease; }
 .top[data-scrolled="true"]::before { opacity: 1; }
 .brand { flex: none; font: 400 40px/1 'Sacramento', cursive; text-decoration: none; }
-.brand span { font-size: 15px; margin-left: 2px; vertical-align: 12px; }
+.brand-i { position: relative; display: inline-block; }
+.brand-i i { position: absolute; left: 50%; top: .28em; transform: translateX(-42%) rotate(-12deg); font-style: normal; font-size: .36em; line-height: 1; }
 
 /* glass round buttons, as on the original site */
 .glass-btn, .theme, .tr-play, .pl-btn {
@@ -418,7 +419,6 @@ main > section { max-width: var(--max); margin: 0 auto; padding-left: var(--gutt
   .mark { white-space: normal; }
   .top { gap: 8px; padding-left: 14px; padding-right: 14px; }
   .brand { font-size: 32px; }
-  .brand span { display: none; }
   .hp-dock { gap: 0; padding: 4px 5px; }
   .hp-key { width: 36px !important; height: 36px; }
   .hp-key span { width: 34px; height: 34px; transform: translate(-50%, -50%); }
