@@ -59,7 +59,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adju
 body {
   margin: 0; color: var(--ink); font: 400 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip;
   background-color: var(--paper); isolation: isolate;
-  background-image: radial-gradient(var(--dots) 1px, transparent 1.2px); background-size: 24px 24px;
   transition: background-color .4s ease, color .4s ease;
 }
 
