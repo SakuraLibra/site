@@ -318,5 +318,64 @@
     frame();
   })();
 
+  /* ---------------- lake: the pointer leaves ripples on the colour field ---------------- */
+  (() => {
+    const cv = document.querySelector('[data-lake]');
+    if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = cv.getContext('2d');
+    const CELL = 7;                     // one simulation cell per 7 screen pixels
+    let w = 0, h = 0, a, b, img, raf = 0, idle = 0;
+    const size = () => {
+      w = Math.ceil(innerWidth / CELL) + 2; h = Math.ceil(innerHeight / CELL) + 2;
+      cv.width = w; cv.height = h;
+      a = new Float32Array(w * h); b = new Float32Array(w * h);
+      img = ctx.createImageData(w, h);
+    };
+    const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim().split(',').map(Number);
+    let hi = cssVar('--ripple-hi'), lo = cssVar('--ripple-lo');
+    const drop = (px, py, r, force) => {
+      const cx = px / CELL | 0, cy = py / CELL | 0;
+      for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) {
+        const d = x * x + y * y; if (d > r * r) continue;
+        const X = cx + x, Y = cy + y; if (X < 1 || Y < 1 || X >= w - 1 || Y >= h - 1) continue;
+        a[Y * w + X] += force * (1 - d / (r * r + 1));
+      }
+      idle = 0; if (!raf) raf = requestAnimationFrame(step);
+    };
+    const step = () => {
+      let energy = 0;
+      for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+        const i = y * w + x;
+        let v = (a[i - 1] + a[i + 1] + a[i - w] + a[i + w]) / 2 - b[i];
+        v *= 0.975;                     // damping: rings fade out like on still water
+        b[i] = v; energy += v < 0 ? -v : v;
+      }
+      const t = a; a = b; b = t;
+      const d = img.data;
+      for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+        const i = y * w + x, o = i * 4;
+        const s = (a[i - 1] - a[i + 1]) + (a[i - w] - a[i + w]);  // slope facing the light
+        const c = s > 0 ? hi : lo, k = Math.min(Math.abs(s) * (s > 0 ? 20 : 12), 200);
+        d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = k;
+      }
+      ctx.putImageData(img, 0, 0);
+      idle = energy < 0.5 ? idle + 1 : 0;
+      raf = idle > 30 ? (ctx.clearRect(0, 0, w, h), 0) : requestAnimationFrame(step);
+    };
+    size();
+    addEventListener('resize', size);
+    let lx = -1, ly = -1;
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const dist = Math.hypot(e.clientX - lx, e.clientY - ly);
+      if (dist < 6) return;             // only stir the water when the hand actually moves
+      lx = e.clientX; ly = e.clientY;
+      drop(e.clientX, e.clientY, 2, Math.min(dist / 6, 6));
+    }, { passive: true });
+    addEventListener('pointerdown', (e) => drop(e.clientX, e.clientY, 4, 14), { passive: true });
+    new MutationObserver(() => { hi = cssVar('--ripple-hi'); lo = cssVar('--ripple-lo'); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  })();
+
   $('[data-year]').textContent = new Date().getFullYear();
 })();
