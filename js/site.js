@@ -121,7 +121,7 @@
     current = next;
     if (next.kind === 'reel') {
       audio.src = 'media/reel.mp3';
-      $('[data-pl-cover]').src = 'media/img/hero.webp';
+      $('[data-pl-cover]').src = 'media/img/doodle.svg';
       $('[data-pl-title]').textContent = 'Showreel';
       $('[data-pl-sub]').textContent = 'Songqi · background theme';
     } else {

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460" role="img" aria-label="Hand-drawn smiling music note with headphones">
+  <defs>
+    <!-- roughens every edge so it reads as brush-drawn -->
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#rough)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- headphone band -->
+    <path d="M96 236 C 92 120, 170 64, 236 70 C 306 76, 352 140, 340 226" fill="none" stroke="#1c1c22" stroke-width="17"/>
+    <!-- ear cups -->
+    <rect x="70" y="214" width="46" height="82" rx="22" fill="#1c1c22" transform="rotate(-12 93 255)"/>
+    <rect x="318" y="196" width="46" height="82" rx="22" fill="#1c1c22" transform="rotate(10 341 237)"/>
+    <!-- the note head: one flat colour shape -->
+    <path d="M118 300 C 116 226, 210 176, 292 190 C 352 200, 356 262, 318 300 C 270 348, 150 362, 118 300 Z" fill="#b98ad6"/>
+    <!-- a small white gap, like the vein on the reference leaf -->
+    <path d="M150 292 C 196 248, 250 226, 300 220" fill="none" stroke="#ffffff" stroke-width="7"/>
+    <!-- stem + flag rising from the note head -->
+    <path d="M318 214 L 318 40 C 350 62, 392 88, 372 150" fill="none" stroke="#1c1c22" stroke-width="15"/>
+    <!-- face -->
+    <ellipse cx="292" cy="388" rx="17" ry="22" fill="#1c1c22"/>
+    <ellipse cx="216" cy="398" rx="12" ry="8" fill="#1c1c22"/>
+    <path d="M168 418 C 196 446, 238 448, 262 424" fill="none" stroke="#1c1c22" stroke-width="12"/>
+    <!-- little floating notes -->
+    <path d="M42 130 L 42 76 L 70 68 L 70 118" fill="none" stroke="#1c1c22" stroke-width="7"/>
+    <ellipse cx="34" cy="132" rx="11" ry="8" fill="#1c1c22" transform="rotate(-20 34 132)"/>
+    <ellipse cx="62" cy="120" rx="11" ry="8" fill="#1c1c22" transform="rotate(-20 62 120)"/>
+    <path d="M386 330 L 386 286" fill="none" stroke="#1c1c22" stroke-width="7"/>
+    <ellipse cx="378" cy="332" rx="11" ry="8" fill="#e98fb6" transform="rotate(-20 378 332)"/>
+  </g>
+</svg>
