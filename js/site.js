@@ -46,14 +46,36 @@
   const onScroll = () => { top.dataset.scrolled = scrollY > 8 ? 'true' : 'false'; };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  const navLinks = $$('.nav a');
+  /* ---------------- dock: active key + magnification (from the original site) ---------------- */
+  const dock = $('[data-dock]');
+  const keys = $$('.hp-key', dock);
+  const setOn = (id) => keys.forEach((k) => k.dataset.on = k.dataset.key === id ? 'true' : 'false');
   const spy = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      navLinks.forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id ? 'true' : 'false'));
-    });
+    entries.forEach((en) => { if (en.isIntersecting) setOn(en.target.id); });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  $$('main section[id]').forEach((s) => spy.observe(s));
+  $$('main > section[id]').forEach((s) => spy.observe(s));
+  const heroSpy = new IntersectionObserver(([en]) => { if (en.isIntersecting) setOn('top'); }, { rootMargin: '-45% 0px -50% 0px' });
+  heroSpy.observe($('.hero'));
+
+  if (matchMedia('(hover: hover)').matches && !reduced) {
+    const SIGMA = 62, GROW = 30, base = 46;
+    const set = (k, f) => { k.style.width = (base + GROW * f) + 'px'; k.style.setProperty('--k', String(1 + 0.5 * f)); };
+    let lifted = false;
+    const reset = () => { if (!lifted) return; lifted = false; keys.forEach((k) => set(k, 0)); };
+    addEventListener('pointermove', (e) => {
+      const box = dock.getBoundingClientRect();
+      const near = e.clientX > box.left - 40 && e.clientX < box.right + 40 && e.clientY > box.top - 30 && e.clientY < box.bottom + 30;
+      if (!near) { reset(); return; }
+      lifted = true;
+      keys.forEach((k) => {
+        const r = k.getBoundingClientRect();
+        const d = (e.clientX - (r.left + r.width / 2)) / SIGMA;
+        set(k, Math.exp(-d * d));
+      });
+    }, { passive: true });
+    addEventListener('blur', reset);
+    dock.addEventListener('pointerleave', reset);
+  }
 
   /* ---------------- audio ---------------- */
   const audio = new Audio();
@@ -164,15 +186,57 @@
     }
   });
 
-  /* ---------------- contact note (mailto) ---------------- */
-  const note = $('[data-note]');
-  note.addEventListener('submit', (e) => {
+  /* ---------------- guestbook (original contact) ---------------- */
+  const gbSheet = $('[data-gb-sheet]');
+  const gbScrim = $('[data-gb-scrim]');
+  const gbBook = $('[data-gb-open]');
+  const gbOpen = (v) => {
+    gbSheet.dataset.open = gbScrim.dataset.open = v ? 'true' : 'false';
+    dock.style.opacity = v ? '0' : '';
+    dock.style.pointerEvents = v ? 'none' : '';
+    if (v) { $('[data-gb-thanks]').dataset.on = 'false'; setTimeout(() => gbSheet.querySelector('textarea').focus(), 350); }
+  };
+  $('[data-gb-date]').textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  gbBook.addEventListener('click', () => gbOpen(true));
+  gbScrim.addEventListener('click', () => gbOpen(false));
+  $('[data-gb-cancel]').addEventListener('click', () => gbOpen(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && gbSheet.dataset.open === 'true') gbOpen(false); });
+  gbSheet.addEventListener('submit', (e) => {
     e.preventDefault();
-    const f = new FormData(note);
-    const body = f.get('msg') + '\n\n— ' + f.get('name') + ' (' + f.get('email') + ')';
-    location.href = 'mailto:hello@songqi.studio?subject=' + encodeURIComponent('A note from ' + f.get('name')) + '&body=' + encodeURIComponent(body);
-    $('[data-note-thanks]').hidden = false;
+    const f = new FormData(gbSheet);
+    const name = String(f.get('name') || '').trim() || 'a visitor';
+    const email = String(f.get('email') || '').trim();
+    const body = String(f.get('msg') || '').trim() + '\n\nFrom: ' + name + (email ? ' <' + email + '>' : '');
+    location.href = 'mailto:hello@songqi.studio?subject=' + encodeURIComponent('Guestbook entry from ' + name) + '&body=' + encodeURIComponent(body);
+    gbSheet.reset();
+    gbOpen(false);
+    $('[data-gb-thanks]').dataset.on = 'true';
+    gbBook.dataset.flip = 'true';
+    setTimeout(() => { gbBook.dataset.flip = 'false'; }, 1000);
   });
+
+  /* ---------------- experience list (original behaviour) ---------------- */
+  const exItems = $$('[data-ex] .ex-item');
+  const exSelect = (i) => exItems.forEach((it, n) => it.dataset.sel = n === i ? 'true' : 'false');
+  exItems.forEach((it, i) => {
+    it.style.transitionDelay = (i * 55) + 'ms';
+    it.addEventListener('pointerenter', () => exSelect(i));
+  });
+  $('[data-ex]').addEventListener('pointerleave', () => exSelect(-1));
+  if (reduced || !('IntersectionObserver' in window)) exItems.forEach((it) => it.dataset.in = 'true');
+  else {
+    const exIO = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) en.target.dataset.in = 'true'; }), { threshold: 0.3 });
+    exItems.forEach((it) => exIO.observe(it));
+  }
+
+  /* ---------------- about: draw the coloured marks once the paper is in view ---------------- */
+  const marks = $('[data-marks]');
+  $$('.mk path', marks).forEach((p, i) => { p.style.transitionDelay = (0.4 + i * 0.45) + 's'; });
+  if (reduced || !('IntersectionObserver' in window)) marks.classList.add('drawn');
+  else {
+    const mIO = new IntersectionObserver(([en]) => { if (en.isIntersecting) { marks.classList.add('drawn'); mIO.disconnect(); } }, { threshold: 0.35 });
+    mIO.observe(marks);
+  }
 
   /* ---------------- studio buddy ---------------- */
   const pet = $('[data-pet]');
@@ -191,7 +255,7 @@
   document.addEventListener('pointerdown', (e) => { if (!pet.contains(e.target)) setOpen(false); });
 
   /* ---------------- reveal on scroll ---------------- */
-  $$('.sec-head, .learn-item, .proj, .about-copy, .sk, .timeline li, .contact-grid > *, .hero-facts li').forEach((el) => el.classList.add('reveal'));
+  $$('.sec-head, .ex-head, .learn-item, .proj, .paper, .sk, .gb > :not(.gb-thanks), .hero-facts li').forEach((el) => el.classList.add('reveal'));
   if (reduced || !('IntersectionObserver' in window)) {
     $$('.reveal').forEach((el) => el.classList.add('in'));
   } else {
