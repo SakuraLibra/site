@@ -323,7 +323,7 @@
     const cv = document.querySelector('[data-lake]');
     if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = cv.getContext('2d');
-    const CELL = 7;                     // one simulation cell per 7 screen pixels
+    const CELL = 5;                     // one simulation cell per 5 screen pixels
     let w = 0, h = 0, a, b, img, raf = 0, idle = 0;
     const size = () => {
       w = Math.ceil(innerWidth / CELL) + 2; h = Math.ceil(innerHeight / CELL) + 2;
@@ -347,7 +347,7 @@
       for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
         const i = y * w + x;
         let v = (a[i - 1] + a[i + 1] + a[i - w] + a[i + w]) / 2 - b[i];
-        v *= 0.975;                     // damping: rings fade out like on still water
+        v *= 0.955;                     // damping: rings fade out like on still water
         b[i] = v; energy += v < 0 ? -v : v;
       }
       const t = a; a = b; b = t;
@@ -370,9 +370,9 @@
       const dist = Math.hypot(e.clientX - lx, e.clientY - ly);
       if (dist < 6) return;             // only stir the water when the hand actually moves
       lx = e.clientX; ly = e.clientY;
-      drop(e.clientX, e.clientY, 2, Math.min(dist / 6, 6));
+      drop(e.clientX, e.clientY, 1, Math.min(dist / 8, 3));
     }, { passive: true });
-    addEventListener('pointerdown', (e) => drop(e.clientX, e.clientY, 4, 14), { passive: true });
+    addEventListener('pointerdown', (e) => drop(e.clientX, e.clientY, 2, 8), { passive: true });
     new MutationObserver(() => { hi = cssVar('--ripple-hi'); lo = cssVar('--ripple-lo'); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   })();
