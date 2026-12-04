@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 36 420 300" role="img" aria-label="Hand-drawn smiling face with two hair buns and headphones and music notes">
+  <defs>
+    <!-- roughens every edge so it reads as brush-drawn -->
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#rough)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- hair: a soft bob with a wavy fringe, under the headphone band -->
+    <path d="M110 250 C 100 150, 160 92, 230 90 C 300 90, 336 146, 328 236
+             C 318 214, 314 196, 300 190 C 290 204, 272 208, 262 196
+             C 250 210, 228 212, 218 194 C 204 210, 182 210, 172 192
+             C 160 206, 140 204, 132 192 C 124 210, 120 232, 110 250 Z" fill="#1c1c22"/>
+    <!-- a little blossom clip -->
+    <g transform="translate(286 150) rotate(-14)">
+      <circle cx="0" cy="-10" r="8" fill="#f4b3cc"/><circle cx="9.5" cy="-3" r="8" fill="#f4b3cc"/>
+      <circle cx="6" cy="8" r="8" fill="#f4b3cc"/><circle cx="-6" cy="8" r="8" fill="#f4b3cc"/>
+      <circle cx="-9.5" cy="-3" r="8" fill="#f4b3cc"/><circle cx="0" cy="0" r="4" fill="#e3769f"/>
+    </g>
+    <!-- two buns -->
+    <circle cx="128" cy="78" r="30" fill="#1c1c22"/>
+    <circle cx="318" cy="82" r="30" fill="#1c1c22"/>
+    <!-- headphone band -->
+    <path d="M96 236 C 92 120, 170 64, 236 70 C 306 76, 352 140, 340 226" fill="none" stroke="#1c1c22" stroke-width="17"/>
+    <!-- ear cups -->
+    <rect x="70" y="214" width="46" height="82" rx="22" fill="#1c1c22" transform="rotate(-12 93 255)"/>
+    <rect x="318" y="196" width="46" height="82" rx="22" fill="#1c1c22" transform="rotate(10 341 237)"/>
+    <!-- face, tucked between the ear cups -->
+    <ellipse cx="172" cy="236" rx="15" ry="20" fill="#1c1c22"/>
+    <ellipse cx="262" cy="236" rx="15" ry="20" fill="#1c1c22"/>
+    <ellipse cx="217" cy="258" rx="10" ry="7" fill="#1c1c22"/>
+    <path d="M178 288 C 200 312, 236 314, 258 290" fill="none" stroke="#1c1c22" stroke-width="11"/>
+    <!-- rosy cheeks -->
+    <ellipse cx="146" cy="276" rx="16" ry="9" fill="#e98fb6" opacity=".75"/>
+    <ellipse cx="290" cy="276" rx="16" ry="9" fill="#e98fb6" opacity=".75"/>
+    <!-- little floating notes -->
+    <path d="M42 130 L 42 76 L 70 68 L 70 118" fill="none" stroke="#1c1c22" stroke-width="7"/>
+    <ellipse cx="34" cy="132" rx="11" ry="8" fill="#1c1c22" transform="rotate(-20 34 132)"/>
+    <ellipse cx="62" cy="120" rx="11" ry="8" fill="#1c1c22" transform="rotate(-20 62 120)"/>
+    <path d="M376 128 L 376 62 C 392 74, 404 86, 398 108" fill="none" stroke="#1c1c22" stroke-width="7"/>
+    <ellipse cx="366" cy="130" rx="12" ry="9" fill="#1c1c22" transform="rotate(-20 366 130)"/>
+  </g>
+</svg>
